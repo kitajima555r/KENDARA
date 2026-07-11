@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENDARA | 占い・まねろぐ・オリジナルグッズ</title>
+<meta name="description" content="KENDARAは、占いサービス・まねろぐ・BOOTHでのオリジナルグッズ販売を通じて、あなたの毎日に静かな光を灯すブランドです。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e1f42;
+    --navy-deep:#081327;
+    --navy-soft:#1c3161;
+    --gold:#c9a24b;
+    --gold-light:#e6c988;
+    --gold-deep:#a9822f;
+    --cream:#faf7f1;
+    --paper:#ffffff;
+    --ink:#2a2f3a;
+    --muted:#6b7280;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Noto Serif JP', serif;
+    color:var(--navy);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .en{
+    font-family:'Cormorant Garamond', serif;
+  }
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,247,241,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(14,31,66,0.08);
+    transition:background .3s ease;
+  }
+  .header-inner{
+    max-width:var(--max);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:34px;height:34px;}
+  .brand-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;font-weight:600;letter-spacing:.18em;
+    color:var(--navy);
+  }
+  nav.main-nav{display:flex;gap:36px;align-items:center;}
+  nav.main-nav a{
+    font-size:14px;letter-spacing:.05em;color:var(--navy);
+    position:relative;padding:4px 0;
+  }
+  nav.main-nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .nav-cta{
+    padding:9px 22px;border:1px solid var(--navy);border-radius:2px;
+    font-size:13px;letter-spacing:.05em;
+  }
+  .nav-cta:hover{background:var(--navy);color:#fff;}
+  .menu-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .menu-btn span{width:24px;height:1px;background:var(--navy);display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:140px 28px 100px;
+    background:
+      radial-gradient(ellipse at 50% 78%, rgba(201,162,75,0.16) 0%, rgba(201,162,75,0) 60%),
+      linear-gradient(180deg,#fff 0%, var(--cream) 100%);
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:720px;}
+  .hero-mark{width:150px;height:150px;margin:0 auto 34px;}
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:.3em;color:var(--gold-deep);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero-tagline{
+    font-family:'Noto Serif JP',serif;
+    font-size:15px;letter-spacing:.28em;color:var(--gold-deep);
+    margin-bottom:24px;
+  }
+  .hero-tagline .brand-word{
+    font-family:'Cormorant Garamond',serif;
+    font-size:17px;font-weight:600;letter-spacing:.22em;color:var(--navy);
+  }
+  .hero h1{
+    font-size:clamp(30px,5vw,52px);
+    line-height:1.5;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--gold-deep);}
+  .hero p.lead{
+    font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 40px;
+  }
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 32px;font-size:14px;letter-spacing:.06em;
+    border-radius:2px;transition:all .3s ease;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--navy-deep);transform:translateY(-2px);}
+  .btn-outline{border:1px solid var(--navy);color:var(--navy);}
+  .btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-2px);}
+
+  .sun-glow{
+    position:absolute;left:50%;bottom:-120px;transform:translateX(-50%);
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,75,0.22) 0%, rgba(201,162,75,0) 70%);
+    z-index:1;
+  }
+
+  /* sunburst ray animation */
+  .rays{transform-origin:center;animation:rotate 60s linear infinite;}
+  @keyframes rotate{ to{ transform:rotate(360deg); } }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.55;} }
+  .sun-core{animation:pulse 4s ease-in-out infinite;}
+
+  /* ---------- Section shared ---------- */
+  .eyebrow{
+    font-size:12px;letter-spacing:.3em;color:var(--gold-deep);
+    text-transform:uppercase;margin-bottom:14px;display:block;text-align:center;
+  }
+  .section-title{
+    text-align:center;font-size:clamp(24px,3.6vw,34px);margin-bottom:18px;
+  }
+  .section-lead{
+    text-align:center;color:var(--muted);max-width:600px;margin:0 auto 64px;font-size:15px;
+  }
+
+  /* ---------- About ---------- */
+  .about{padding:120px 0;background:var(--paper);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center;
+  }
+  .about-visual{
+    position:relative;aspect-ratio:1/1;border-radius:4px;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 55%, var(--navy-deep) 100%);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .about-visual svg{width:55%;height:55%;}
+  .about-visual::before{
+    content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,0.35);
+    border-radius:2px;
+  }
+  .about-text .eyebrow{text-align:left;}
+  .about-text h2{text-align:left;font-size:clamp(22px,3.2vw,30px);margin-bottom:24px;}
+  .about-text p{color:var(--muted);margin-bottom:18px;font-size:15px;}
+  .about-text p:last-child{margin-bottom:0;}
+  .about-quote{
+    margin-top:28px;padding-left:20px;border-left:2px solid var(--gold);
+    font-family:'Noto Serif JP',serif;color:var(--navy);font-size:15px;
+  }
+
+  /* ---------- Services ---------- */
+  .services{padding:120px 0;background:var(--cream);}
+  .service-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  }
+  .service-card{
+    background:var(--paper);border:1px solid rgba(14,31,66,0.08);
+    border-radius:4px;padding:44px 32px;text-align:center;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 24px 48px -20px rgba(14,31,66,0.22);
+    border-color:rgba(201,162,75,0.4);
+  }
+  .service-icon{
+    width:64px;height:64px;margin:0 auto 26px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:linear-gradient(160deg,var(--navy),var(--navy-soft));
+  }
+  .service-icon svg{width:30px;height:30px;stroke:var(--gold-light);}
+  .service-card h3{font-size:19px;margin-bottom:14px;}
+  .service-card p{color:var(--muted);font-size:14px;margin-bottom:24px;min-height:66px;}
+  .service-tag{
+    font-size:11px;letter-spacing:.15em;color:var(--gold-deep);
+    text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .service-link{
+    font-size:13px;letter-spacing:.05em;color:var(--navy);
+    border-bottom:1px solid var(--navy);padding-bottom:3px;
+  }
+  .service-link:hover{color:var(--gold-deep);border-color:var(--gold-deep);}
+
+  /* ---------- Values ---------- */
+  .values{padding:100px 0;background:var(--paper);}
+  .value-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:50px;
+    text-align:center;
+  }
+  .value-num{
+    font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);
+    margin-bottom:12px;
+  }
+  .value-grid h3{font-size:17px;margin-bottom:12px;}
+  .value-grid p{color:var(--muted);font-size:14px;}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    padding:100px 0;
+    background:linear-gradient(120deg,var(--navy) 0%, var(--navy-deep) 100%);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-banner::before{
+    content:"";position:absolute;left:50%;top:-40%;transform:translateX(-50%);
+    width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,75,0.28) 0%, rgba(201,162,75,0) 70%);
+  }
+  .cta-banner-inner{position:relative;z-index:2;}
+  .cta-banner .eyebrow{color:var(--gold-light);}
+  .cta-banner h2{color:#fff;font-size:clamp(24px,3.6vw,32px);margin-bottom:18px;}
+  .cta-banner p{color:rgba(255,255,255,0.7);max-width:480px;margin:0 auto 36px;font-size:15px;}
+  .cta-banner .btn-primary{background:var(--gold);color:var(--navy-deep);font-weight:500;}
+  .cta-banner .btn-primary:hover{background:var(--gold-light);}
+  .cta-banner .btn-outline{border-color:rgba(255,255,255,0.5);color:#fff;}
+  .cta-banner .btn-outline:hover{background:#fff;color:var(--navy);}
+
+  /* ---------- Contact / Footer ---------- */
+  .contact{padding:120px 0 80px;background:var(--cream);}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  }
+  .contact-info h2{font-size:clamp(22px,3vw,28px);text-align:left;margin-bottom:20px;}
+  .contact-info p{color:var(--muted);font-size:15px;margin-bottom:30px;}
+  .contact-list{list-style:none;}
+  .contact-list li{
+    display:flex;align-items:center;gap:14px;padding:16px 0;
+    border-bottom:1px solid rgba(14,31,66,0.08);font-size:14px;
+  }
+  .contact-list li .label{color:var(--gold-deep);letter-spacing:.1em;font-size:11px;text-transform:uppercase;width:90px;flex-shrink:0;}
+  .sns-row{display:flex;gap:14px;margin-top:30px;}
+  .sns-row a{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .3s ease;
+  }
+  .sns-row a:hover{background:var(--navy);}
+  .sns-row a svg{width:17px;height:17px;stroke:var(--navy);transition:stroke .3s ease;}
+  .sns-row a:hover svg{stroke:#fff;}
+
+  .contact-form{
+    background:var(--paper);border-radius:4px;padding:40px;
+    border:1px solid rgba(14,31,66,0.08);
+  }
+  .form-row{margin-bottom:20px;}
+  .form-row label{display:block;font-size:12px;letter-spacing:.08em;color:var(--navy);margin-bottom:8px;}
+  .form-row input,.form-row textarea{
+    width:100%;padding:12px 14px;border:1px solid rgba(14,31,66,0.15);
+    border-radius:2px;font-family:inherit;font-size:14px;background:var(--cream);
+  }
+  .form-row textarea{resize:vertical;min-height:110px;}
+  .form-submit{
+    width:100%;padding:14px;background:var(--navy);color:#fff;border:none;
+    border-radius:2px;font-size:14px;letter-spacing:.06em;cursor:pointer;
+    font-family:inherit;transition:background .3s ease;
+  }
+  .form-submit:hover{background:var(--navy-deep);}
+  .form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center;}
+
+  footer{
+    background:var(--navy-deep);color:rgba(255,255,255,0.55);
+    padding:44px 0;text-align:center;font-size:13px;
+  }
+  footer .brand-name{color:#fff;font-size:18px;margin-bottom:12px;display:block;}
+  footer a{color:rgba(255,255,255,0.7);}
+  footer a:hover{color:var(--gold-light);}
+  footer .foot-links{display:flex;gap:24px;justify-content:center;margin:18px 0;flex-wrap:wrap;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:900px){
+    nav.main-nav{
+      position:fixed;top:64px;left:0;right:0;bottom:0;
+      background:var(--cream);flex-direction:column;justify-content:flex-start;
+      padding:50px 40px;gap:28px;
+      transform:translateX(100%);transition:transform .35s ease;
+    }
+    nav.main-nav.open{transform:translateX(0);}
+    .menu-btn{display:flex;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;gap:36px;}
+    .about-visual{max-width:320px;margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="30,15 30,78" fill="none" stroke="#0e1f42" stroke-width="6" stroke-linecap="square"/>
+        <polyline points="72,15 33,58 30,58" fill="none" stroke="#0e1f42" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="33,58 72,78" fill="none" stroke="#0e1f42" stroke-width="6" stroke-linecap="square"/>
+        <line x1="30" y1="78" x2="72" y2="78" stroke="#0e1f42" stroke-width="6"/>
+        <circle cx="60" cy="70" r="8" fill="#c9a24b"/>
+        <g stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round">
+          <line x1="60" y1="48" x2="60" y2="54"/>
+          <line x1="60" y1="86" x2="60" y2="80"/>
+          <line x1="44" y1="70" x2="49" y2="70"/>
+          <line x1="71" y1="70" x2="76" y2="70"/>
+          <line x1="47.5" y1="57.5" x2="51.2" y2="61.2"/>
+          <line x1="68.8" y1="78.8" x2="72.5" y2="82.5"/>
+          <line x1="72.5" y1="57.5" x2="68.8" y2="61.2"/>
+          <line x1="51.2" y1="78.8" x2="47.5" y2="82.5"/>
+        </g>
+      </svg>
+      <span class="brand-name">KENDARA</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#values">Philosophy</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="sun-glow"></div>
+  <div class="hero-inner">
+    <svg class="hero-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="60,32 60,150" fill="none" stroke="#0e1f42" stroke-width="8" stroke-linecap="square"/>
+      <polyline points="142,32 66,112 60,112" fill="none" stroke="#0e1f42" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="66,112 142,150" fill="none" stroke="#0e1f42" stroke-width="8" stroke-linecap="square"/>
+      <line x1="60" y1="150" x2="142" y2="150" stroke="#0e1f42" stroke-width="8"/>
+      <g class="rays">
+        <g stroke="#c9a24b" stroke-width="3" stroke-linecap="round">
+          <line x1="118" y1="88" x2="118" y2="100"/>
+          <line x1="118" y1="164" x2="118" y2="152"/>
+          <line x1="82" y1="126" x2="94" y2="126"/>
+          <line x1="142" y1="126" x2="154" y2="126"/>
+          <line x1="92" y1="100" x2="100.5" y2="108.5"/>
+          <line x1="135.5" y1="143.5" x2="144" y2="152"/>
+          <line x1="144" y1="100" x2="135.5" y2="108.5"/>
+          <line x1="100.5" y1="143.5" x2="92" y2="152"/>
+        </g>
+      </g>
+      <circle class="sun-core" cx="118" cy="126" r="17" fill="#c9a24b"/>
+    </svg>
+    <p class="hero-tagline"><span class="brand-word">KENDARA</span> ― 創造と夜明け ―</p>
+    <h1>夜明けの光で、<br>あなたの<span class="accent">物語</span>を照らす。</h1>
+    <p class="lead">KENDARAは、占いによる気づき、まねろぐによる暮らしの整え、そしてオリジナルグッズを通じて、日々に小さな光を届けるブランドです。</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-primary">サービスを見る</a>
+      <a href="#contact" class="btn btn-outline">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="60,32 60,150" fill="none" stroke="#f4ecd9" stroke-width="7" stroke-linecap="square"/>
+        <polyline points="142,32 66,112 60,112" fill="none" stroke="#f4ecd9" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="66,112 142,150" fill="none" stroke="#f4ecd9" stroke-width="7" stroke-linecap="square"/>
+        <line x1="60" y1="150" x2="142" y2="150" stroke="#f4ecd9" stroke-width="7"/>
+        <g stroke="#c9a24b" stroke-width="3" stroke-linecap="round">
+          <line x1="118" y1="88" x2="118" y2="100"/>
+          <line x1="118" y1="164" x2="118" y2="152"/>
+          <line x1="82" y1="126" x2="94" y2="126"/>
+          <line x1="142" y1="126" x2="154" y2="126"/>
+          <line x1="92" y1="100" x2="100.5" y2="108.5"/>
+          <line x1="135.5" y1="143.5" x2="144" y2="152"/>
+          <line x1="144" y1="100" x2="135.5" y2="108.5"/>
+          <line x1="100.5" y1="143.5" x2="92" y2="152"/>
+        </g>
+        <circle cx="118" cy="126" r="17" fill="#c9a24b"/>
+      </svg>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow en">About KENDARA</span>
+      <h2>「気づき」と「整い」を、<br>ひとつのブランドに。</h2>
+      <p>KENDARAという名前には、暗闇の先にある夜明けを見つける、という願いを込めています。占いを通じて心の羅針盤を見つけ、まねろぐを通じて暮らしの土台を整える。相反するようで、実はどちらも「自分らしく生きるための光」だと私たちは考えています。</p>
+      <p>さらにBOOTHでは、そんな世界観を形にしたオリジナルグッズも展開。日常のふとした瞬間にKENDARAを感じていただけたら嬉しいです。</p>
+      <p class="about-quote">"光は、いつも一番暗い場所からこそ美しく見える。"</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="eyebrow en">Services</span>
+    <h2 class="section-title">KENDARAの3つのサービス</h2>
+    <p class="section-lead">占い・まねろぐ・グッズ販売、それぞれの角度からあなたの毎日に寄り添います。</p>
+    <div class="service-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <line x1="12" y1="2.5" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="21.5"/>
+            <line x1="2.5" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="21.5" y2="12"/>
+            <line x1="5" y1="5" x2="6.7" y2="6.7"/>
+            <line x1="17.3" y1="17.3" x2="19" y2="19"/>
+            <line x1="19" y1="5" x2="17.3" y2="6.7"/>
+            <line x1="6.7" y1="17.3" x2="5" y2="19"/>
+          </svg>
+        </div>
+        <span class="service-tag">Fortune</span>
+        <h3>占いサービス</h3>
+        <p>タロットや星読みを通じて、いま抱えている迷いにそっと光を当てます。恋愛・仕事・人生の岐路など、あなたの状況に合わせたセッションを。</p>
+        <a href="tarot/index.html" class="service-link">今日の一枚を占う →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="4" width="17" height="16" rx="1.5"/>
+            <line x1="3.5" y1="9" x2="20.5" y2="9"/>
+            <line x1="7.5" y1="13" x2="13" y2="13"/>
+            <line x1="7.5" y1="16.5" x2="11" y2="16.5"/>
+          </svg>
+        </div>
+        <span class="service-tag">Money Log</span>
+        <h3>まねろぐ</h3>
+        <p>日々の気分の波と、お金の流れを記録・可視化。カテゴリを設定することで、自分に合った家計管理をサポートします。</p>
+        <a href="manelog/index.html" class="service-link">まねろぐを開く →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.4 5.2L20 9l-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.6-.8z"/>
+          </svg>
+        </div>
+        <span class="service-tag">Goods</span>
+        <h3>BOOTHグッズ販売</h3>
+        <p>KENDARAの世界観をまとったオリジナルグッズをBOOTHにて展開。日常にそっと寄り添うアイテムたちをお届けします。</p>
+        <a href="#contact" class="service-link">BOOTHをチェック →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="values" id="values">
+  <div class="wrap">
+    <span class="eyebrow en">Philosophy</span>
+    <h2 class="section-title">KENDARAが大切にしていること</h2>
+    <div class="value-grid">
+      <div class="reveal">
+        <div class="value-num en">01</div>
+        <h3>寄り添う視点</h3>
+        <p>一方的な答えではなく、あなた自身が気づきを得られるような対話を大切にしています。</p>
+      </div>
+      <div class="reveal">
+        <div class="value-num en">02</div>
+        <h3>続けられる仕組み</h3>
+        <p>占いもまねろぐも、一度きりで終わらない。日常に無理なく溶け込む形を追求しています。</p>
+      </div>
+      <div class="reveal">
+        <div class="value-num en">03</div>
+        <h3>丁寧なものづくり</h3>
+        <p>グッズひとつにも、KENDARAらしい静けさと温かさを込めて仕上げています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="wrap cta-banner-inner">
+    <span class="eyebrow en">Get Started</span>
+    <h2>あなたの毎日に、小さな夜明けを。</h2>
+    <p>占いのご相談、まねろぐのお問い合わせ、グッズに関するご質問など、お気軽にご連絡ください。</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">お問い合わせする</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow en" style="text-align:left">Contact</span>
+      <h2>お問い合わせ</h2>
+      <p>占い鑑定のご予約、まねろぐへのご質問、BOOTHグッズについてなど、どんなことでもお気軽にお問い合わせください。</p>
+      <ul class="contact-list">
+        <li><span class="label">Mail</span> info@kendara.example.com</li>
+        <li><span class="label">受付時間</span> 平日 10:00 - 18:00</li>
+        <li><span class="label">BOOTH</span> KENDARA Official Shop</li>
+      </ul>
+      <div class="sns-row">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="0.6" fill="#0e1f42"/></svg></a>
+        <a href="#" aria-label="BOOTH"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 9l8-5 8 5v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></a>
+      </div>
+    </div>
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-row">
+        <label for="name">お名前</label>
+        <input type="text" id="name" name="name" placeholder="山田 花子" required>
+      </div>
+      <div class="form-row">
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-row">
+        <label for="message">お問い合わせ内容</label>
+        <textarea id="message" name="message" placeholder="占い鑑定について / まねろぐについて / グッズについて など" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">送信する</button>
+      <p class="form-note">※現在サンプル画面です。送信機能は別途接続が必要です。</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand-name en">KENDARA</span>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#values">Philosophy</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>&copy; 2026 KENDARA. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('お問い合わせありがとうございます。（サンプル画面のため、実際の送信は行われません）');
+    form.reset();
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

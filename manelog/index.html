@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まねろぐ｜気分とマネーの記録 - KENDARA</title>
+<meta name="description" content="KENDARAのまねろぐ。気分と支出を一緒に記録して、自分の使い方のクセに気づくためのサービスです。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0e1f42;
+    --gold:#c9a24b;
+    --cream:#F6F1E9;
+    --line:#E2D9C3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+    background:#EDEAE2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 12px;
+  }
+  .back-link{
+    display:inline-block;
+    margin:0 0 18px;
+    font-size:12px;
+    letter-spacing:.05em;
+    color:#8a8478;
+    text-decoration:none;
+  }
+  .back-link:hover{ color:var(--navy); }
+  .phone{
+    width:390px;
+    max-width:100%;
+    background:var(--cream);
+    border-radius:28px;
+    box-shadow:0 20px 50px rgba(14,31,66,0.25);
+    overflow:hidden;
+    border:8px solid #fff;
+    position:relative;
+  }
+  header{
+    padding:14px 20px 10px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:#fff;
+  }
+  header .brand-logo{width:180px;height:auto;margin:0 auto;display:block;}
+
+  .brand-footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 18px 20px;border-top:1px solid var(--line);background:#fff;}
+  .brand-footer svg{width:16px;height:16px;}
+  .brand-footer span{font-size:11px;color:var(--navy);font-weight:600;letter-spacing:3px;}
+
+  .tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);}
+  .tab{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#9a9488;cursor:pointer;border-bottom:2px solid transparent;}
+  .tab.active{color:var(--navy);font-weight:600;border-bottom:2px solid var(--gold);}
+
+  .view{padding:16px 18px 24px;display:none;min-height:420px;}
+  .view.active{display:block;}
+
+  .mood-row{display:flex;justify-content:space-between;margin-bottom:4px;}
+  .mood-btn{
+    width:52px;height:52px;border-radius:50%;border:none;background:#fff;
+    font-size:22px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);cursor:pointer;padding:0;
+  }
+  .mood-btn:active{transform:scale(0.92);}
+  .mood-btn svg{width:38px;height:38px;display:block;}
+  .ti-icon.mood svg{width:22px;height:22px;display:block;}
+  .mood-btn.picked{box-shadow:0 0 0 2px var(--gold), 0 1px 3px rgba(0,0,0,0.08);}
+
+  .mood-scale{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#9a9488;}
+  .mood-scale span:nth-child(2){flex:0 0 auto;}
+
+  .toast{
+    position:absolute;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;font-size:12px;padding:9px 16px;border-radius:20px;
+    box-shadow:0 8px 20px rgba(14,31,66,0.3);opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+    z-index:50;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+  .card h3{font-size:12px;color:#9a9488;margin:0 0 10px;font-weight:500;letter-spacing:1px;}
+
+  .expense-form{display:flex;flex-direction:column;gap:8px;}
+  .expense-form input,.expense-form select{
+    padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--cream);
+    font-family:inherit;
+  }
+  .expense-form button{
+    background:var(--navy);color:#fff;border:none;border-radius:8px;padding:10px;font-size:14px;font-weight:600;cursor:pointer;
+  }
+
+  .timeline-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
+  .timeline-item:last-child{border-bottom:none;}
+  .ti-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .ti-icon.mood{background:#EFE7D8;}
+  .ti-icon.expense{background:#E9EDF3;}
+  .ti-main{flex:1;font-size:13px;color:var(--navy);}
+  .ti-sub{font-size:11px;color:#9a9488;}
+  .ti-time{font-size:11px;color:#9a9488;white-space:nowrap;}
+
+  .insight{
+    background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px;
+  }
+  .insight h3{color:var(--gold);font-size:12px;letter-spacing:1px;margin:0 0 8px;font-weight:500;}
+  .insight p{font-size:14px;line-height:1.6;margin:0;}
+
+  .empty{font-size:12px;color:#9a9488;text-align:center;padding:20px 0;}
+
+  .chart-wrap{position:relative;height:220px;}
+
+  .footer-actions{display:flex;gap:8px;justify-content:center;padding:10px 18px 18px;}
+  .footer-actions button{
+    font-size:11px;color:#9a9488;background:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;
+  }
+
+  .cat-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);}
+  .cat-row:last-child{border-bottom:none;}
+  .cat-emoji{font-size:16px;width:26px;height:26px;text-align:center;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .cat-emoji svg,.cat-emoji img{width:26px;height:26px;object-fit:contain;}
+  .cat-name{flex:1;font-size:13px;color:var(--navy);}
+
+  .cat-picker{display:flex;flex-wrap:wrap;gap:10px 8px;}
+  .cat-chip{
+    display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;
+    cursor:pointer;padding:6px 2px;width:58px;border-radius:12px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cat-chip .chip-icon{
+    width:44px;height:44px;border-radius:50%;background:#fff;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+    transition:box-shadow .15s ease, background .15s ease;
+  }
+  .cat-chip .chip-icon svg,.cat-chip .chip-icon img{width:30px;height:30px;object-fit:contain;}
+  .cat-chip .chip-label{
+    font-size:10px;padding:2px 9px;border-radius:10px;color:#fff;font-weight:600;white-space:nowrap;
+    opacity:0.55;transition:opacity .15s ease, box-shadow .15s ease;
+  }
+  .chip-check{
+    position:absolute;top:-3px;right:-3px;width:17px;height:17px;border-radius:50%;
+    background:var(--gold);color:#fff;font-size:10px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;border:2px solid #fff;
+    opacity:0;transform:scale(0.4);transition:opacity .15s ease, transform .15s ease;
+  }
+  .cat-chip.selected{background:#FBF0D6;transform:translateY(-2px);}
+  .cat-chip.selected .chip-icon{box-shadow:0 0 0 3px var(--gold), 0 3px 8px rgba(201,162,75,0.35);}
+  .cat-chip.selected .chip-label{opacity:1;box-shadow:0 0 0 1.5px var(--navy);}
+  .cat-chip.selected .chip-check{opacity:1;transform:scale(1);}
+  .ti-icon.expense svg,.ti-icon.expense img{width:20px;height:20px;object-fit:contain;}
+  .cat-btn{
+    width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:#fff;
+    color:#9a9488;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .cat-btn:disabled{opacity:0.3;cursor:default;}
+  .cat-btn.danger{color:#B0472C;border-color:#E8C9BE;}
+
+  .add-cat-form{display:flex;gap:6px;margin-top:10px;}
+  .add-cat-form input{
+    padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--cream);font-family:inherit;
+  }
+  .add-cat-form input#newCatEmoji{width:44px;text-align:center;flex:none;}
+  .add-cat-form input#newCatName{flex:1;min-width:0;}
+  .add-cat-form button{
+    background:var(--navy);color:#fff;border:none;border-radius:8px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .cat-hint{font-size:10px;color:#9a9488;margin-top:6px;}
+
+  .icon-swatches{display:flex;gap:8px;margin-top:10px;}
+  .icon-swatch{
+    width:34px;height:34px;border-radius:50%;border:none;background:#fff;padding:0;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .icon-swatch svg{width:24px;height:24px;}
+  .icon-swatch.selected{box-shadow:0 0 0 3px var(--gold), 0 3px 8px rgba(201,162,75,0.35);transform:translateY(-1px);}
+
+  .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .cal-title{font-size:14px;color:var(--navy);font-weight:600;}
+  .cal-nav{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:14px;cursor:pointer;line-height:1;}
+  .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10px;color:#9a9488;margin-bottom:4px;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .cal-cell{
+    aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:8px;font-size:12px;color:var(--navy);cursor:pointer;position:relative;background:var(--cream);
+  }
+  .cal-cell.empty{visibility:hidden;cursor:default;}
+  .cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--gold);}
+  .cal-cell.selected{background:var(--navy);color:#fff;}
+  .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);position:absolute;bottom:4px;}
+  .cal-cell.selected .cal-dot{background:#fff;}
+  .cal-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  .cal-foot span{font-size:11px;color:#9a9488;}
+  .cal-foot span b{color:var(--navy);}
+  .cal-today-btn{background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:11px;color:#9a9488;cursor:pointer;}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-link">← KENDARA トップへ戻る</a>
+<div class="phone">
+  <header>
+    <img class="brand-logo" src="assets/manelog-logo.png" alt="まねろぐ ― 気分とマネーの、まねろぐ">
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-view="today">今日</div>
+    <div class="tab" data-view="trends">推移</div>
+    <div class="tab" data-view="settings">設定</div>
+  </div>
+
+  <div class="view active" id="view-today">
+    <div class="card">
+      <div class="cal-header">
+        <button class="cal-nav" id="calPrev">‹</button>
+        <div class="cal-title" id="calTitle"></div>
+        <button class="cal-nav" id="calNext">›</button>
+      </div>
+      <div class="cal-weekdays"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-foot">
+        <span>記録日：<b id="selLabel"></b></span>
+        <button class="cal-today-btn" id="calToday">今日に戻る</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>いまの気分は？（いつでも何度でも、気分だけの記録もOK）</h3>
+      <div class="mood-row">
+        <button class="mood-btn" data-score="1" title="憂鬱・悲しい"></button>
+        <button class="mood-btn" data-score="2" title="いまいち"></button>
+        <button class="mood-btn" data-score="3" title="標準"></button>
+        <button class="mood-btn" data-score="4" title="嬉しい"></button>
+        <button class="mood-btn" data-score="5" title="嬉しい・楽しい"></button>
+      </div>
+      <div class="mood-scale">
+        <span>← 憂鬱・悲しい</span><span>標準</span><span>嬉しい・楽しい →</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>支出を記録</h3>
+      <div class="expense-form">
+        <input type="number" id="amount" placeholder="金額（円）" inputmode="numeric">
+        <div class="cat-picker" id="catPicker"></div>
+        <button id="addExpense">記録する</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>タイムライン <span id="tlDateLabel"></span></h3>
+      <div id="timeline"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-trends">
+    <div class="insight">
+      <h3>今週のインサイト</h3>
+      <p id="insightText">記録が増えると、ここにAIの気づきが表示されます。</p>
+    </div>
+    <div class="card">
+      <h3>気分と支出の推移（直近7日）</h3>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-settings">
+    <div class="card">
+      <h3>カテゴリ管理（追加・削除・並び替え）</h3>
+      <div id="catList"></div>
+      <div class="icon-swatches" id="iconSwatches"></div>
+      <div class="add-cat-form">
+        <input type="text" id="newCatEmoji" placeholder="絵文字(任意)" maxlength="2">
+        <input type="text" id="newCatName" placeholder="新しいカテゴリ名">
+        <button id="addCategory">追加</button>
+      </div>
+      <div class="cat-hint">アイコンの色を選ぶか、絵文字を入力してください（絵文字入力時はそちらを優先）</div>
+    </div>
+  </div>
+
+  <div class="footer-actions">
+    <button id="seedBtn">デモデータを入れる</button>
+    <button id="resetBtn">記録をリセット</button>
+  </div>
+
+  <footer class="brand-footer">
+    <svg viewBox="131 106 538 628" xmlns="http://www.w3.org/2000/svg">
+      <path d="M185,160 L185,430 L415,160" fill="none" stroke="#0e1f42" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M185,430 L355,680 L615,680" fill="none" stroke="#0e1f42" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M385,680 A70,70 0 0 1 525,680 Z" fill="#c9a24b"/>
+      <line x1="379.66" y1="659.81" x2="334.26" y2="647.65" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="395.25" y1="629.86" x2="347.76" y2="590.0" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="422.04" y1="609.31" x2="391.61" y2="544.05" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="455" y1="602" x2="455" y2="515" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="487.96" y1="609.31" x2="518.39" y2="544.05" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="514.75" y1="629.86" x2="562.24" y2="590.0" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+      <line x1="530.34" y1="659.81" x2="575.74" y2="647.65" stroke="#c9a24b" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <span>KENDARA</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const STORAGE_KEY = 'manelog_entries_v1';
+const CAT_KEY = 'manelog_categories_v1';
+const moodEmoji = {1:'😞',2:'🙁',3:'😐',4:'🙂',5:'😄'};
+
+function faceSVG(inner){
+  return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="27" fill="#FCE18C" stroke="#2A2118" stroke-width="2.5"/>
+    <ellipse cx="14" cy="36" rx="6" ry="3.5" fill="#F5A97F" opacity="0.75"/>
+    <ellipse cx="46" cy="36" rx="6" ry="3.5" fill="#F5A97F" opacity="0.75"/>
+    ${inner}
+  </svg>`;
+}
+const moodFaceSVG = {
+  1: faceSVG(`
+    <line x1="13" y1="20" x2="23" y2="15" stroke="#2A2118" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="47" y1="20" x2="37" y2="15" stroke="#2A2118" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="19" cy="26" r="2" fill="#2A2118"/>
+    <circle cx="41" cy="26" r="2" fill="#2A2118"/>
+    <path d="M19,41 Q30,35 41,41" stroke="#2A2118" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  `),
+  2: faceSVG(`
+    <line x1="12" y1="22" x2="24" y2="14" stroke="#2A2118" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="48" y1="22" x2="36" y2="14" stroke="#2A2118" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="19" cy="27" r="2" fill="#2A2118"/>
+    <circle cx="41" cy="27" r="2" fill="#2A2118"/>
+    <path d="M17,39 Q21,35 25,39 Q29,43 33,39 Q37,35 41,39" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  `),
+  3: faceSVG(`
+    <circle cx="19" cy="26" r="2" fill="#2A2118"/>
+    <circle cx="41" cy="26" r="2" fill="#2A2118"/>
+    <line x1="21" y1="39" x2="39" y2="39" stroke="#2A2118" stroke-width="2.4" stroke-linecap="round"/>
+  `),
+  4: faceSVG(`
+    <path d="M13,19 Q18,14 23,18" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M47,19 Q42,14 37,18" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="19" cy="26" r="2" fill="#2A2118"/>
+    <circle cx="41" cy="26" r="2" fill="#2A2118"/>
+    <path d="M18,36 Q30,47 42,36" stroke="#2A2118" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  `),
+  5: faceSVG(`
+    <path d="M12,16 Q18,11 24,15" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M48,16 Q42,11 36,15" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M13,25 Q19,19 25,25" stroke="#2A2118" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M47,25 Q41,19 35,25" stroke="#2A2118" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="30" cy="41" rx="11" ry="8" fill="#5C3A2E" stroke="#2A2118" stroke-width="2.2"/>
+    <path d="M8,30 C6,33 6,36 8,37 C10,36 10,33 8,30 Z" fill="#5AAEEE"/>
+    <path d="M52,30 C54,33 54,36 52,37 C50,36 50,33 52,30 Z" fill="#5AAEEE"/>
+  `)
+};
+
+const DEFAULT_CATEGORIES = [
+  {emoji:'🍙', name:'食費'},
+  {emoji:'🧻', name:'日用品'},
+  {emoji:'💊', name:'医療費'},
+  {emoji:'🎮', name:'娯楽'},
+  {emoji:'✏️', name:'その他'},
+  {emoji:'💳', name:'クレカ'}
+];
+
+const catIcons = {
+  '食費':   { color:'#2F6FA8', svg: `<img src="assets/categories/shokuhi.png" alt="食費">` },
+  '日用品': { color:'#5B9BC7', svg: `<img src="assets/categories/nichiyou.png" alt="日用品">` },
+  '医療費': { color:'#E8934A', svg: `<img src="assets/categories/iryouhi.png" alt="医療費">` },
+  '娯楽':   { color:'#8A7AC9', svg: `<img src="assets/categories/goraku.png" alt="娯楽">` },
+  'その他': { color:'#C9A567', svg: `<img src="assets/categories/sonota.png" alt="その他">` },
+  'クレカ': { color:'#c9a24b', svg: `<img src="assets/categories/kureka.png" alt="クレカ">` }
+};
+
+const YEN_COLOR_CYCLE = ['#F28B9D','#F5C242','#7BC29B','#5AAEEE','#B39DDB'];
+function yenIconSVG(color){
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="25" fill="#FFFFFF" stroke="${color}" stroke-width="4"/>
+    <text x="32" y="43" text-anchor="middle" font-size="30" font-weight="700" fill="${color}">¥</text>
+  </svg>`;
+}
+function nextYenColor(){
+  const used = categories.filter(c=>c.iconType==='yen').length;
+  return YEN_COLOR_CYCLE[used % YEN_COLOR_CYCLE.length];
+}
+function categoryIconMarkup(cat){
+  const known = catIcons[cat.name];
+  if(known) return known.svg;
+  if(cat.iconType==='yen') return yenIconSVG(cat.color || YEN_COLOR_CYCLE[0]);
+  return cat.emoji || '🏷️';
+}
+function categoryColor(cat){
+  const known = catIcons[cat.name];
+  if(known) return known.color;
+  if(cat.iconType==='yen') return cat.color || YEN_COLOR_CYCLE[0];
+  return '#9a9488';
+}
+
+function load(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(e){ return []; }
+}
+function persist(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+
+function loadCategories(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(CAT_KEY));
+    if(saved && saved.length) return saved;
+  }catch(e){}
+  return DEFAULT_CATEGORIES.slice();
+}
+function saveCategories(list){ localStorage.setItem(CAT_KEY, JSON.stringify(list)); }
+function catIconForName(name){
+  const found = categories.find(c=>c.name===name);
+  return found ? categoryIconMarkup(found) : '💴';
+}
+
+let entries = load();
+let categories = loadCategories();
+let selectedCategoryName = categories[0] ? categories[0].name : null;
+let selectedNewCatColor = YEN_COLOR_CYCLE[0];
+
+function renderIconSwatches(){
+  const el = document.getElementById('iconSwatches');
+  if(!el) return;
+  el.innerHTML = YEN_COLOR_CYCLE.map(c=>`
+    <button type="button" class="icon-swatch ${c===selectedNewCatColor?'selected':''}" data-color="${c}">${yenIconSVG(c)}</button>
+  `).join('');
+}
+
+let calYear, calMonth, selectedDateKey;
+function initCalendarState(){
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  selectedDateKey = dayKey(now.getTime());
+}
+function isToday(key){ return key === dayKey(Date.now()); }
+function formatDateLabel(key){
+  const [y,m,d] = key.split('-').map(Number);
+  return m+'/'+d+'（'+y+'）'+(isToday(key)?' ・ 今日':'');
+}
+function currentTsForSelectedDate(){
+  const now = new Date();
+  if(isToday(selectedDateKey)) return now.getTime();
+  const [y,m,d] = selectedDateKey.split('-').map(Number);
+  return new Date(y, m-1, d, now.getHours(), now.getMinutes(), now.getSeconds()).getTime();
+}
+
+function renderCalendar(){
+  document.getElementById('calTitle').textContent = calYear+'年'+(calMonth+1)+'月';
+  document.getElementById('selLabel').textContent = formatDateLabel(selectedDateKey);
+  const grid = document.getElementById('calGrid');
+  const firstWeekday = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const daysWithEntries = new Set(entries.map(e=>dayKey(e.ts)));
+
+  let html = '';
+  for(let i=0;i<firstWeekday;i++){ html += '<div class="cal-cell empty"></div>'; }
+  for(let d=1; d<=daysInMonth; d++){
+    const key = calYear+'-'+(calMonth+1)+'-'+d;
+    const cls = ['cal-cell'];
+    if(key===selectedDateKey) cls.push('selected');
+    else if(isToday(key)) cls.push('today');
+    html += `<div class="${cls.join(' ')}" data-key="${key}">${d}${daysWithEntries.has(key)?'<span class="cal-dot"></span>':''}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1600);
+}
+
+function addMood(score, btn){
+  entries.push({type:'mood', score, ts: currentTsForSelectedDate()});
+  persist(entries); renderCalendar(); renderAll();
+  showToast('気分だけ記録しました');
+  if(btn){
+    document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('picked'));
+    btn.classList.add('picked');
+    setTimeout(()=> btn.classList.remove('picked'), 900);
+  }
+}
+function addExpense(amount, category){
+  entries.push({type:'expense', amount:Number(amount), category, ts: currentTsForSelectedDate()});
+  persist(entries); renderCalendar(); renderAll();
+}
+
+function fmtTime(ts){
+  const d = new Date(ts);
+  return (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+function renderTimeline(){
+  const el = document.getElementById('timeline');
+  const label = document.getElementById('tlDateLabel');
+  if(label) label.textContent = '（'+formatDateLabel(selectedDateKey)+'）';
+  const sorted = entries.filter(e=>dayKey(e.ts)===selectedDateKey).sort((a,b)=>b.ts-a.ts);
+  if(sorted.length===0){ el.innerHTML = '<div class="empty">この日の記録はまだありません</div>'; return; }
+  el.innerHTML = sorted.map(e=>{
+    if(e.type==='mood'){
+      return `<div class="timeline-item">
+        <div class="ti-icon mood">${moodFaceSVG[e.score]}</div>
+        <div class="ti-main">気分チェックイン<div class="ti-sub">スコア ${e.score}/5</div></div>
+        <div class="ti-time">${fmtTime(e.ts)}</div>
+      </div>`;
+    }
+    return `<div class="timeline-item">
+      <div class="ti-icon expense">${catIconForName(e.category)}</div>
+      <div class="ti-main">${e.category}<div class="ti-sub">¥${Number(e.amount).toLocaleString()}</div></div>
+      <div class="ti-time">${fmtTime(e.ts)}</div>
+    </div>`;
+  }).join('');
+}
+
+function dayKey(ts){
+  const d = new Date(ts);
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function dayLabel(ts){
+  const d = new Date(ts);
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+
+let chartInstance = null;
+function renderChart(){
+  const canvas = document.getElementById('chart');
+  if(!canvas) return;
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date();
+    d.setDate(d.getDate()-i);
+    days.push(d.getTime());
+  }
+  const labels = days.map(t=>dayLabel(t));
+  const keys = days.map(t=>dayKey(t));
+
+  const moodAvg = keys.map(k=>{
+    const ms = entries.filter(e=>e.type==='mood' && dayKey(e.ts)===k).map(e=>e.score);
+    if(ms.length===0) return null;
+    return +(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(2);
+  });
+  const spendTotal = keys.map(k=>{
+    return entries.filter(e=>e.type==='expense' && dayKey(e.ts)===k).reduce((a,e)=>a+Number(e.amount),0);
+  });
+
+  const ctx = canvas.getContext('2d');
+  if(chartInstance) chartInstance.destroy();
+  chartInstance = new Chart(ctx, {
+    data:{
+      labels,
+      datasets:[
+        {type:'bar', label:'支出（円）', data:spendTotal, backgroundColor:'#E9D9B8', yAxisID:'y1', borderRadius:4},
+        {type:'line', label:'気分（平均）', data:moodAvg, borderColor:'#0e1f42', backgroundColor:'#0e1f42', spanGaps:true, tension:0.35, yAxisID:'y', pointRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{display:true, labels:{font:{size:10}, boxWidth:10}}},
+      scales:{
+        y:{min:0,max:5,position:'left', ticks:{font:{size:10}, stepSize:1}},
+        y1:{position:'right', grid:{drawOnChartArea:false}, ticks:{font:{size:10}}, beginAtZero:true}
+      }
+    }
+  });
+}
+
+function generateInsight(){
+  const expenses = entries.filter(e=>e.type==='expense');
+  const moods = entries.filter(e=>e.type==='mood');
+  const el = document.getElementById('insightText');
+  if(!el) return;
+  if(expenses.length < 3 || moods.length < 3){
+    el.textContent = '記録が増えると、ここにAIの気づきが表示されます。';
+    return;
+  }
+  const TWO_HOURS = 2*60*60*1000;
+  let emotionalCount = 0, emotionalSum = 0;
+  let calmCount = 0, calmSum = 0;
+  expenses.forEach(exp=>{
+    const nearLow = moods.some(m=> m.score<=2 && Math.abs(m.ts-exp.ts) <= TWO_HOURS );
+    const nearHigh = moods.some(m=> m.score>=4 && Math.abs(m.ts-exp.ts) <= TWO_HOURS );
+    if(nearLow){ emotionalCount++; emotionalSum += Number(exp.amount); }
+    else if(nearHigh){ calmCount++; calmSum += Number(exp.amount); }
+  });
+
+  if(emotionalCount === 0){
+    el.textContent = '今のところ気分の落ち込みと結びついた出費は見られません。この調子です。';
+    return;
+  }
+  const emotionalAvg = Math.round(emotionalSum/emotionalCount);
+  let msg = `気分が落ち込んでいるとき（😞🙁）の近くで、${emotionalCount}件・平均¥${emotionalAvg.toLocaleString()}の支出がありました。`;
+  if(calmCount>0){
+    const calmAvg = Math.round(calmSum/calmCount);
+    msg += ` 気分が良いとき（🙂😄）の平均¥${calmAvg.toLocaleString()}と比べて${emotionalAvg>calmAvg ? '高め' : '同程度'}です。`;
+  }
+  msg += ' 次に気分が落ちたときは、支出の前に一呼吸おいてみましょう。';
+  el.textContent = msg;
+}
+
+function renderCatPicker(){
+  const el = document.getElementById('catPicker');
+  if(!categories.some(c=>c.name===selectedCategoryName)){
+    selectedCategoryName = categories[0] ? categories[0].name : null;
+  }
+  el.innerHTML = categories.map(c=>`
+    <button type="button" class="cat-chip ${c.name===selectedCategoryName?'selected':''}" data-name="${c.name}">
+      <span class="chip-icon">${categoryIconMarkup(c)}</span>
+      <span class="chip-label" style="background:${categoryColor(c)}">${c.name}</span>
+    </button>
+  `).join('');
+}
+
+function renderCategoryManager(){
+  const el = document.getElementById('catList');
+  if(categories.length===0){ el.innerHTML = '<div class="empty">カテゴリがありません</div>'; return; }
+  el.innerHTML = categories.map((c,i)=>`
+    <div class="cat-row">
+      <div class="cat-emoji">${categoryIconMarkup(c)}</div>
+      <div class="cat-name">${c.name}</div>
+      <button class="cat-btn" data-action="up" data-index="${i}" ${i===0?'disabled':''}>▲</button>
+      <button class="cat-btn" data-action="down" data-index="${i}" ${i===categories.length-1?'disabled':''}>▼</button>
+      <button class="cat-btn danger" data-action="del" data-index="${i}">✕</button>
+    </div>
+  `).join('');
+}
+
+function refreshCategoryUI(){
+  saveCategories(categories);
+  renderCatPicker();
+  renderCategoryManager();
+}
+
+document.getElementById('catPicker').addEventListener('click', (ev)=>{
+  const chip = ev.target.closest('.cat-chip');
+  if(!chip) return;
+  selectedCategoryName = chip.dataset.name;
+  renderCatPicker();
+});
+
+document.getElementById('catList').addEventListener('click', (ev)=>{
+  const btn = ev.target.closest('.cat-btn');
+  if(!btn) return;
+  const i = Number(btn.dataset.index);
+  const action = btn.dataset.action;
+  if(action==='up' && i>0){
+    [categories[i-1], categories[i]] = [categories[i], categories[i-1]];
+  }else if(action==='down' && i<categories.length-1){
+    [categories[i+1], categories[i]] = [categories[i], categories[i+1]];
+  }else if(action==='del'){
+    if(categories.length<=1){ alert('カテゴリは最低1つ必要です。'); return; }
+    if(confirm(`「${categories[i].name}」を削除しますか？`)) categories.splice(i,1);
+  }
+  refreshCategoryUI();
+});
+
+document.getElementById('addCategory').addEventListener('click', ()=>{
+  const nameInput = document.getElementById('newCatName');
+  const emojiInput = document.getElementById('newCatEmoji');
+  const name = nameInput.value.trim();
+  const customEmoji = emojiInput.value.trim();
+  if(!name) return;
+  if(categories.some(c=>c.name===name)){ alert('同じ名前のカテゴリが既にあります。'); return; }
+  if(customEmoji){
+    categories.push({emoji:customEmoji, name, iconType:'emoji'});
+  }else{
+    categories.push({emoji:'🏷️', name, iconType:'yen', color: selectedNewCatColor});
+  }
+  refreshCategoryUI();
+  nameInput.value=''; emojiInput.value='';
+});
+
+document.getElementById('iconSwatches').addEventListener('click', (ev)=>{
+  const btn = ev.target.closest('.icon-swatch');
+  if(!btn) return;
+  selectedNewCatColor = btn.dataset.color;
+  renderIconSwatches();
+});
+
+function renderAll(){
+  renderTimeline();
+  generateInsight();
+  if(document.getElementById('view-trends').classList.contains('active')){
+    renderChart();
+  }
+}
+
+document.querySelectorAll('.mood-btn').forEach(btn=>{
+  btn.innerHTML = moodFaceSVG[btn.dataset.score];
+  btn.addEventListener('click', ()=> addMood(Number(btn.dataset.score), btn) );
+});
+document.getElementById('addExpense').addEventListener('click', ()=>{
+  const amount = document.getElementById('amount').value;
+  if(!amount || Number(amount)<=0) return;
+  if(!selectedCategoryName){ alert('カテゴリを選んでください。'); return; }
+  addExpense(amount, selectedCategoryName);
+  document.getElementById('amount').value='';
+});
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('view-'+tab.dataset.view).classList.add('active');
+    if(tab.dataset.view==='trends') renderChart();
+  });
+});
+
+document.getElementById('seedBtn').addEventListener('click', ()=>{
+  const now = Date.now();
+  const H = 60*60*1000;
+  const D = 24*H;
+  entries = [
+    {type:'mood', score:4, ts: now - 3*D - 9*H},
+    {type:'expense', amount:650, category:'食費', ts: now - 3*D - 8*H},
+    {type:'mood', score:2, ts: now - 3*D - 20*H},
+    {type:'expense', amount:4200, category:'クレカ', ts: now - 3*D - 19.5*H},
+    {type:'mood', score:5, ts: now - 2*D - 9*H},
+    {type:'expense', amount:800, category:'食費', ts: now - 2*D - 13*H},
+    {type:'mood', score:1, ts: now - 2*D - 22*H},
+    {type:'expense', amount:5600, category:'娯楽', ts: now - 2*D - 21.5*H},
+    {type:'mood', score:3, ts: now - 1*D - 9*H},
+    {type:'expense', amount:420, category:'日用品', ts: now - 1*D - 9.2*H},
+    {type:'mood', score:2, ts: now - 1*D - 21*H},
+    {type:'expense', amount:3100, category:'クレカ', ts: now - 1*D - 20.5*H},
+    {type:'mood', score:4, ts: now - 4*H},
+    {type:'expense', amount:550, category:'医療費', ts: now - 3*H}
+  ];
+  persist(entries);
+  renderCalendar();
+  renderAll();
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('すべての記録を削除しますか？')){
+    entries = [];
+    persist(entries);
+    renderCalendar();
+    renderAll();
+  }
+});
+
+document.getElementById('calPrev').addEventListener('click', ()=>{
+  calMonth--; if(calMonth<0){ calMonth=11; calYear--; }
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', ()=>{
+  calMonth++; if(calMonth>11){ calMonth=0; calYear++; }
+  renderCalendar();
+});
+document.getElementById('calToday').addEventListener('click', ()=>{
+  initCalendarState();
+  renderCalendar(); renderAll();
+});
+document.getElementById('calGrid').addEventListener('click', (ev)=>{
+  const cell = ev.target.closest('.cal-cell:not(.empty)');
+  if(!cell) return;
+  selectedDateKey = cell.dataset.key;
+  renderCalendar(); renderAll();
+});
+
+initCalendarState();
+renderCalendar();
+renderCatPicker();
+renderCategoryManager();
+renderIconSwatches();
+renderAll();
+</script>
+</body>
+</html>

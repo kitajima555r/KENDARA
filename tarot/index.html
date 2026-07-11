@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タロット占い｜今日の一枚 - KENDARA</title>
+  <meta name="description" content="KENDARAのタロット占い。大アルカナ22枚から今日の一枚を引いて、運勢とアドバイスを受け取りましょう。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+
+  <a href="../index.html" class="back-link">← KENDARA トップへ戻る</a>
+
+  <main class="container">
+    <header class="header">
+      <p class="header-brand">KENDARA</p>
+      <h1>🃏 タロット占い</h1>
+      <p class="subtitle">今日の一枚で運勢をひらく</p>
+    </header>
+
+    <section id="start-section" class="start-section">
+      <p class="lead">カードを混ぜ、心を落ち着かせてから<br>1枚を選んでください。</p>
+      <button type="button" id="btn-shuffle" class="btn-draw">
+        <span class="btn-text">カードを混ぜて引く</span>
+      </button>
+    </section>
+
+    <section id="shuffle-section" class="shuffle-section hidden">
+      <div class="deck-visual" id="deck-visual"></div>
+      <p class="shuffle-msg" id="shuffle-msg">カードを混ぜています…</p>
+    </section>
+
+    <section id="pick-section" class="pick-section hidden">
+      <p class="pick-msg">あなたのカードを選んでください</p>
+      <div class="cards-row" id="cards-row"></div>
+    </section>
+
+    <section id="result-section" class="result-section hidden">
+      <div class="result-card">
+        <div class="tarot-card revealed" id="drawn-card">
+          <div class="card-face card-back"></div>
+          <div class="card-face card-front">
+            <img class="card-image" id="drawn-card-img" src="" alt="">
+            <div class="card-text-wrap">
+              <span class="card-number" id="card-number"></span>
+              <span class="card-name" id="card-name"></span>
+              <span class="card-keyword" id="card-keyword"></span>
+            </div>
+          </div>
+        </div>
+        <h2 class="result-title">今日の運勢</h2>
+        <p class="result-message" id="result-message"></p>
+        <p class="result-advice" id="result-advice"></p>
+        <div class="share-block">
+          <span class="share-label">結果をシェア</span>
+          <div class="share-buttons">
+            <a href="#" id="share-x" class="share-btn share-x" target="_blank" rel="noopener noreferrer" title="Xでシェア">X</a>
+            <a href="#" id="share-line" class="share-btn share-line" target="_blank" rel="noopener noreferrer" title="LINEでシェア">LINE</a>
+            <button type="button" id="share-copy" class="share-btn share-copy" title="コピー">コピー</button>
+          </div>
+        </div>
+        <button type="button" class="btn-again" id="btn-again">もう一度引く</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
