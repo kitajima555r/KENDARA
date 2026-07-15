@@ -160,8 +160,8 @@ body {
 }
 
 .deck-visual {
-  width: 120px;
-  height: 180px;
+  width: 150px;
+  height: 225px;
   margin: 0 auto 1.5rem;
   background: url('tarot.png') center/cover no-repeat;
   border: 2px solid var(--card-border);
@@ -194,14 +194,15 @@ body {
 .cards-row {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  padding: 0 0.5rem;
+  padding: 0;
 }
 
 .tarot-card {
-  width: 90px;
-  height: 140px;
+  width: min(110px, calc((100vw - 3.5rem) / 3));
+  aspect-ratio: 11 / 17;
+  height: auto;
   position: relative;
   cursor: pointer;
   perspective: 600px;
@@ -243,16 +244,12 @@ body {
   border-radius: 6px;
 }
 
-.tarot-card .card-front .card-text-wrap {
-  position: relative;
-  z-index: 1;
+.drawn-caption {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0.4rem;
-  min-height: 100%;
-  background: linear-gradient(to top, rgba(8,19,39,0.9) 0%, transparent 50%);
+  gap: 0.3rem;
+  margin-bottom: 1.25rem;
 }
 
 .tarot-card.revealed .card-back {
@@ -311,18 +308,18 @@ body {
 }
 
 .result-card .tarot-card {
-  width: 140px;
-  height: 210px;
-  margin: 0 auto 1.25rem;
+  width: 200px;
+  height: 300px;
+  margin: 0 auto 0.9rem;
   cursor: default;
 }
 
 .result-card .card-name {
-  font-size: 0.9rem;
+  font-size: 1.2rem;
 }
 
 .result-card .card-keyword {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
 }
 
 .result-title {

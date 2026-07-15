@@ -49,7 +49,6 @@
   const resultSection = document.getElementById('result-section');
   const btnShuffle = document.getElementById('btn-shuffle');
   const cardsRow = document.getElementById('cards-row');
-  const cardNumber = document.getElementById('card-number');
   const cardName = document.getElementById('card-name');
   const cardKeyword = document.getElementById('card-keyword');
   const resultMessage = document.getElementById('result-message');
@@ -98,7 +97,6 @@
           const fortune = pickFromSeed(seed + idx * 100, drawn.fortunes);
           const advice = ['心を静めて過ごして。', '今日は自分を大切に。', '素直な気持ちが吉。', '無理はしないで。'][idx % 4];
 
-          cardNumber.textContent = drawn.num + 1;
           cardName.textContent = drawn.name;
           cardKeyword.textContent = drawn.keyword;
           drawnCardImg.src = getCardImagePath(drawn.num);
