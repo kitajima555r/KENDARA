@@ -1,0 +1,16 @@
+{
+  "name": "まねろぐ｜気分とマネーの記録",
+  "short_name": "まねろぐ",
+  "description": "気分と支出を一緒に記録して、自分の使い方のクセに気づくためのサービス。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F0E6",
+  "theme_color": "#8FCFCB",
+  "icons": [
+    { "src": "assets/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "assets/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "assets/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "assets/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" }
+  ]
+}

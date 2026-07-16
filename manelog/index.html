@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>まねろぐ｜気分とマネーの記録 - KENDARA</title>
 <meta name="description" content="KENDARAのまねろぐ。気分と支出を一緒に記録して、自分の使い方のクセに気づくためのサービスです。">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="まねろぐ">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="assets/vendor/chart.umd.min.js"></script>
 <style>
   :root{
     --navy:#0e1f42;
@@ -56,7 +61,7 @@
   .brand-footer span{font-size:11px;color:var(--navy);font-weight:600;letter-spacing:3px;}
 
   .tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);}
-  .tab{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#9a9488;cursor:pointer;border-bottom:2px solid transparent;}
+  .tab{flex:1;text-align:center;padding:12px 0;font-size:12px;color:#9a9488;cursor:pointer;border-bottom:2px solid transparent;}
   .tab.active{color:var(--navy);font-weight:600;border-bottom:2px solid var(--gold);}
 
   .view{padding:16px 18px 24px;display:none;min-height:420px;}
@@ -113,7 +118,28 @@
 
   .empty{font-size:12px;color:#9a9488;text-align:center;padding:20px 0;}
 
-  .chart-wrap{position:relative;height:220px;}
+  .chart-wrap{position:relative;height:200px;}
+
+  .guide-card h3{color:var(--gold);}
+  .guide-lead{font-size:13px;line-height:1.7;color:var(--navy);margin:0 0 16px;}
+  .guide-steps{list-style:none;margin:0;padding:0;}
+  .guide-steps li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);}
+  .guide-steps li:first-child{border-top:none;padding-top:0;}
+  .guide-num{
+    flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .guide-steps b{display:block;font-size:14px;color:var(--navy);margin-bottom:3px;}
+  .guide-steps p{font-size:12px;line-height:1.7;color:#7d776b;margin:0;}
+  .guide-note{font-size:11px;color:#9a9488;text-align:center;margin:16px 0 0;}
+
+  .export-hint{font-size:12px;line-height:1.7;color:#7d776b;margin:0 0 12px;}
+  .export-btn{
+    width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;
+    padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .export-btn:active{transform:scale(0.98);}
+  .export-btn:disabled{background:#c7c2b6;cursor:not-allowed;}
 
   .footer-actions{display:flex;gap:8px;justify-content:center;padding:10px 18px 18px;}
   .footer-actions button{
@@ -187,7 +213,7 @@
   .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10px;color:#9a9488;margin-bottom:4px;}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
   .cal-cell{
-    aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    aspect-ratio:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
     border-radius:8px;font-size:12px;color:var(--navy);cursor:pointer;position:relative;background:var(--cream);
   }
   .cal-cell.empty{visibility:hidden;cursor:default;}
@@ -211,6 +237,7 @@
   <div class="tabs">
     <div class="tab active" data-view="today">今日</div>
     <div class="tab" data-view="trends">推移</div>
+    <div class="tab" data-view="guide">使い方</div>
     <div class="tab" data-view="settings">設定</div>
   </div>
 
@@ -264,8 +291,50 @@
       <p id="insightText">記録が増えると、ここにAIの気づきが表示されます。</p>
     </div>
     <div class="card">
-      <h3>気分と支出の推移（直近7日）</h3>
-      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <h3>気分の推移（直近7日）</h3>
+      <div class="chart-wrap"><canvas id="moodChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>支出の推移（直近7日）</h3>
+      <div class="chart-wrap"><canvas id="spendChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-guide">
+    <div class="card guide-card">
+      <h3>まねろぐの使い方</h3>
+      <p class="guide-lead">気分と支出を一緒に記録すると、「どんな気分のときにお金を使いやすいか」が見えてきます。</p>
+      <ol class="guide-steps">
+        <li>
+          <span class="guide-num">1</span>
+          <div>
+            <b>気分を記録する</b>
+            <p>「今日」タブで、いまの気分に近い顔を選びます。1日に何度でも、気分だけの記録でもOKです。</p>
+          </div>
+        </li>
+        <li>
+          <span class="guide-num">2</span>
+          <div>
+            <b>支出を記録する</b>
+            <p>金額を入力してカテゴリを選び、「記録する」を押します。カレンダーで日付を選べば、過去の記録も追加できます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="guide-num">3</span>
+          <div>
+            <b>推移を見る</b>
+            <p>「推移」タブで、気分は折れ線グラフ、支出は棒グラフで直近7日をふりかえれます。上のインサイトには気づきが表示されます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="guide-num">4</span>
+          <div>
+            <b>自分に合わせる</b>
+            <p>「設定」タブでカテゴリを追加・削除できます。記録をやり直したいときは「記録をリセット」で消去できます。</p>
+          </div>
+        </li>
+      </ol>
+      <p class="guide-note">記録はこの端末のブラウザ内にのみ保存されます。</p>
     </div>
   </div>
 
@@ -281,10 +350,15 @@
       </div>
       <div class="cat-hint">アイコンの色を選ぶか、絵文字を入力してください（絵文字入力時はそちらを優先）</div>
     </div>
+
+    <div class="card">
+      <h3>データの書き出し</h3>
+      <p class="export-hint">これまでの気分・支出の記録を、日付や数値つきのCSVファイルとしてダウンロードできます。ExcelやGoogleスプレッドシートで開けます。</p>
+      <button id="exportBtn" class="export-btn">CSVでダウンロード</button>
+    </div>
   </div>
 
   <div class="footer-actions">
-    <button id="seedBtn">デモデータを入れる</button>
     <button id="resetBtn">記録をリセット</button>
   </div>
 
@@ -530,10 +604,12 @@ function dayLabel(ts){
   return (d.getMonth()+1)+'/'+d.getDate();
 }
 
-let chartInstance = null;
+let moodChartInstance = null;
+let spendChartInstance = null;
 function renderChart(){
-  const canvas = document.getElementById('chart');
-  if(!canvas) return;
+  const moodCanvas = document.getElementById('moodChart');
+  const spendCanvas = document.getElementById('spendChart');
+  if(!moodCanvas || !spendCanvas) return;
   const days = [];
   for(let i=6;i>=0;i--){
     const d = new Date();
@@ -552,23 +628,42 @@ function renderChart(){
     return entries.filter(e=>e.type==='expense' && dayKey(e.ts)===k).reduce((a,e)=>a+Number(e.amount),0);
   });
 
-  const ctx = canvas.getContext('2d');
-  if(chartInstance) chartInstance.destroy();
-  chartInstance = new Chart(ctx, {
+  if(moodChartInstance) moodChartInstance.destroy();
+  moodChartInstance = new Chart(moodCanvas.getContext('2d'), {
+    type:'line',
     data:{
       labels,
       datasets:[
-        {type:'bar', label:'支出（円）', data:spendTotal, backgroundColor:'#E9D9B8', yAxisID:'y1', borderRadius:4},
-        {type:'line', label:'気分（平均）', data:moodAvg, borderColor:'#0e1f42', backgroundColor:'#0e1f42', spanGaps:true, tension:0.35, yAxisID:'y', pointRadius:4}
+        {label:'気分（平均）', data:moodAvg, borderColor:'#0e1f42', backgroundColor:'#0e1f42', spanGaps:true, tension:0.35, pointRadius:4}
       ]
     },
     options:{
       responsive:true,
       maintainAspectRatio:false,
-      plugins:{legend:{display:true, labels:{font:{size:10}, boxWidth:10}}},
+      plugins:{legend:{display:false}},
       scales:{
-        y:{min:0,max:5,position:'left', ticks:{font:{size:10}, stepSize:1}},
-        y1:{position:'right', grid:{drawOnChartArea:false}, ticks:{font:{size:10}}, beginAtZero:true}
+        y:{min:1,max:5, ticks:{font:{size:10}, stepSize:1}},
+        x:{ticks:{font:{size:10}}}
+      }
+    }
+  });
+
+  if(spendChartInstance) spendChartInstance.destroy();
+  spendChartInstance = new Chart(spendCanvas.getContext('2d'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'支出（円）', data:spendTotal, backgroundColor:'#E9D9B8', borderRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{beginAtZero:true, ticks:{font:{size:10}}},
+        x:{ticks:{font:{size:10}}}
       }
     }
   });
@@ -715,31 +810,6 @@ document.querySelectorAll('.tab').forEach(tab=>{
   });
 });
 
-document.getElementById('seedBtn').addEventListener('click', ()=>{
-  const now = Date.now();
-  const H = 60*60*1000;
-  const D = 24*H;
-  entries = [
-    {type:'mood', score:4, ts: now - 3*D - 9*H},
-    {type:'expense', amount:650, category:'食費', ts: now - 3*D - 8*H},
-    {type:'mood', score:2, ts: now - 3*D - 20*H},
-    {type:'expense', amount:4200, category:'クレカ', ts: now - 3*D - 19.5*H},
-    {type:'mood', score:5, ts: now - 2*D - 9*H},
-    {type:'expense', amount:800, category:'食費', ts: now - 2*D - 13*H},
-    {type:'mood', score:1, ts: now - 2*D - 22*H},
-    {type:'expense', amount:5600, category:'娯楽', ts: now - 2*D - 21.5*H},
-    {type:'mood', score:3, ts: now - 1*D - 9*H},
-    {type:'expense', amount:420, category:'日用品', ts: now - 1*D - 9.2*H},
-    {type:'mood', score:2, ts: now - 1*D - 21*H},
-    {type:'expense', amount:3100, category:'クレカ', ts: now - 1*D - 20.5*H},
-    {type:'mood', score:4, ts: now - 4*H},
-    {type:'expense', amount:550, category:'医療費', ts: now - 3*H}
-  ];
-  persist(entries);
-  renderCalendar();
-  renderAll();
-});
-
 document.getElementById('resetBtn').addEventListener('click', ()=>{
   if(confirm('すべての記録を削除しますか？')){
     entries = [];
@@ -748,6 +818,36 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
     renderAll();
   }
 });
+
+const MOOD_LABELS = {1:'憂鬱・悲しい', 2:'いまいち', 3:'標準', 4:'嬉しい', 5:'嬉しい・楽しい'};
+function csvCell(v){
+  const s = String(v==null?'':v);
+  return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function exportCsv(){
+  if(!entries.length){ alert('書き出せる記録がまだありません。'); return; }
+  const header = ['日付','時刻','種類','気分','気分スコア','金額(円)','カテゴリ'];
+  const rows = entries.slice().sort((a,b)=>a.ts-b.ts).map(e=>{
+    const d = new Date(e.ts);
+    const date = d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+    const time = pad2(d.getHours())+':'+pad2(d.getMinutes());
+    if(e.type==='mood'){
+      return [date, time, '気分', MOOD_LABELS[e.score]||'', e.score, '', ''];
+    }
+    return [date, time, '支出', '', '', e.amount, e.category||''];
+  });
+  const csv = [header, ...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8;'});
+  const now = new Date();
+  const fname = 'manelog_'+now.getFullYear()+pad2(now.getMonth()+1)+pad2(now.getDate())+'.csv';
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+document.getElementById('exportBtn').addEventListener('click', exportCsv);
 
 document.getElementById('calPrev').addEventListener('click', ()=>{
   calMonth--; if(calMonth<0){ calMonth=11; calYear--; }
