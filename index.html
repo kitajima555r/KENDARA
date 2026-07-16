@@ -257,15 +257,6 @@
     border-bottom:1px solid rgba(14,31,66,0.08);font-size:14px;
   }
   .contact-list li .label{color:var(--gold-deep);letter-spacing:.1em;font-size:11px;text-transform:uppercase;width:90px;flex-shrink:0;}
-  .sns-row{display:flex;gap:14px;margin-top:30px;}
-  .sns-row a{
-    width:42px;height:42px;border-radius:50%;border:1px solid var(--navy);
-    display:flex;align-items:center;justify-content:center;
-    transition:all .3s ease;
-  }
-  .sns-row a:hover{background:var(--navy);}
-  .sns-row a svg{width:17px;height:17px;stroke:var(--navy);transition:stroke .3s ease;}
-  .sns-row a:hover svg{stroke:#fff;}
 
   .contact-form{
     background:var(--paper);border-radius:4px;padding:40px;
@@ -494,15 +485,11 @@
     <div class="contact-info reveal">
       <span class="eyebrow en" style="text-align:left">Contact</span>
       <h2>お問い合わせ</h2>
-      <p>占い鑑定のご予約、まねろぐや宇宙のーとへのご質問など、どんなことでもお気軽にお問い合わせください。</p>
+      <p>占いやまねろぐ、宇宙のーとについてのご質問など、どんなことでもお気軽にお問い合わせください。</p>
       <ul class="contact-list">
-        <li><span class="label">Mail</span> info@kendara.example.com</li>
+        <li><span class="label">Mail</span> <a href="mailto:kendara.info@gmail.com">kendara.info@gmail.com</a></li>
         <li><span class="label">受付時間</span> 平日 10:00 - 18:00</li>
       </ul>
-      <div class="sns-row">
-        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="0.6" fill="#0e1f42"/></svg></a>
-      </div>
     </div>
     <form class="contact-form reveal" id="contactForm">
       <div class="form-row">
