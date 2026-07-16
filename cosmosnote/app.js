@@ -290,10 +290,119 @@ submitBtn.addEventListener("click", () => {
   }
 });
 
+// ---------- 色（付箋デザイン）でのフィルター ----------
+let currentColorFilter = "all";
+const colorFilterRowEl = document.getElementById("colorFilterRow");
+
+const allColorsBtn = document.createElement("button");
+allColorsBtn.className = "color-filter-btn all-colors active";
+allColorsBtn.textContent = "すべて";
+allColorsBtn.title = "すべての色";
+colorFilterRowEl.appendChild(allColorsBtn);
+
+NOTE_STYLES.forEach((style) => {
+  const btn = document.createElement("button");
+  btn.className = "color-filter-btn";
+  btn.style.backgroundImage = `url(assets/note-${style.id}.png)`;
+  btn.title = style.label;
+  btn.dataset.color = style.id;
+  colorFilterRowEl.appendChild(btn);
+});
+
+colorFilterRowEl.querySelectorAll(".color-filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    colorFilterRowEl.querySelectorAll(".color-filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentColorFilter = btn.dataset.color || "all";
+    renderBoard();
+  });
+});
+
 // ---------- 星々タブ（付箋ボード） ----------
 const board = document.getElementById("board");
+const boardWrap = document.querySelector(".board-wrap");
 const emptyMsg = document.getElementById("emptyMsg");
 let currentFilter = "all";
+
+// ---------- 付箋ボードのズーム ----------
+let boardZoom = 1;
+const BOARD_ZOOM_MIN = 0.5;
+const BOARD_ZOOM_MAX = 2;
+
+function applyBoardZoom() {
+  board.style.transform = `scale(${boardZoom})`;
+  board.style.transformOrigin = "0 0";
+}
+
+function setBoardZoom(next, pivotX, pivotY) {
+  const prevZoom = boardZoom;
+  boardZoom = Math.min(BOARD_ZOOM_MAX, Math.max(BOARD_ZOOM_MIN, next));
+  if (boardZoom === prevZoom) return;
+
+  if (typeof pivotX === "number") {
+    // ピボット位置がズーム前後で画面上の同じ場所に留まるよう、スクロール位置を補正する
+    const rect = boardWrap.getBoundingClientRect();
+    const offsetX = pivotX - rect.left + boardWrap.scrollLeft;
+    const offsetY = pivotY - rect.top + boardWrap.scrollTop;
+    const ratio = boardZoom / prevZoom;
+    boardWrap.scrollLeft += offsetX * (ratio - 1);
+    boardWrap.scrollTop += offsetY * (ratio - 1);
+  }
+  applyBoardZoom();
+}
+
+try {
+  boardWrap.addEventListener(
+    "wheel",
+    (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.01);
+      setBoardZoom(boardZoom * factor, e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  let pinchStartDist = null;
+  let pinchStartZoom = 1;
+
+  const touchDist = (touches) => {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.hypot(dx, dy);
+  };
+
+  boardWrap.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = touchDist(e.touches);
+        pinchStartZoom = boardZoom;
+      }
+    },
+    { passive: true }
+  );
+
+  boardWrap.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length === 2 && pinchStartDist) {
+        e.preventDefault();
+        const dist = touchDist(e.touches);
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        setBoardZoom(pinchStartZoom * (dist / pinchStartDist), midX, midY);
+      }
+    },
+    { passive: false }
+  );
+
+  boardWrap.addEventListener("touchend", (e) => {
+    if (e.touches.length < 2) pinchStartDist = null;
+  });
+} catch {
+  // ズーム操作が使えない環境でも、他の機能に影響しないようにする
+}
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -303,13 +412,6 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
     renderBoard();
   });
 });
-
-function filteredWishes() {
-  const all = loadWishes();
-  if (currentFilter === "sending") return all.filter((w) => w.status === "sending");
-  if (currentFilter === "manifested") return all.filter((w) => w.status === "manifested");
-  return all;
-}
 
 const CARD_WIDTH = 150;
 const CARD_HEIGHT = 150;
@@ -339,8 +441,11 @@ function renderBoard() {
   });
   if (dirty) saveWishes(all);
 
-  const wishes =
-    currentFilter === "all" ? all : all.filter((w) => w.status === currentFilter);
+  const wishes = all.filter((w) => {
+    const statusOk = currentFilter === "all" || w.status === currentFilter;
+    const colorOk = currentColorFilter === "all" || (w.noteStyle || "gold") === currentColorFilter;
+    return statusOk && colorOk;
+  });
 
   board.innerHTML = "";
   emptyMsg.classList.toggle("show", wishes.length === 0);
@@ -371,6 +476,7 @@ function renderBoard() {
     neededHeight = Math.max(neededHeight, wish.y + CARD_HEIGHT + 20);
   });
   board.style.minHeight = `${neededHeight}px`;
+  applyBoardZoom();
 }
 
 function updateWishPosition(id, x, y) {
@@ -403,8 +509,8 @@ function makeDraggable(card, wish) {
       }
       if (moved) {
         const maxLeft = board.clientWidth - card.offsetWidth;
-        const newLeft = Math.max(0, Math.min(origLeft + dx, Math.max(0, maxLeft)));
-        const newTop = Math.max(0, origTop + dy);
+        const newLeft = Math.max(0, Math.min(origLeft + dx / boardZoom, Math.max(0, maxLeft)));
+        const newTop = Math.max(0, origTop + dy / boardZoom);
         card.style.left = `${newLeft}px`;
         card.style.top = `${newTop}px`;
       }

@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #05060f;
+  --bg: #060c22;
   --ink: #e8e9f5;
   --dim: #9aa0c0;
-  --accent: #b9a6ff;
-  --accent2: #7ee0d0;
-  --gold: #f2cc7d;
+  --accent: #7c9ee6;
+  --accent2: #6fd0f0;
+  --gold: #4d6bd6;
   --card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.08);
 }
@@ -127,7 +127,7 @@ html, body {
 
 .tab-btn.active {
   opacity: 1;
-  filter: drop-shadow(0 0 10px rgba(242, 204, 125, 0.55));
+  filter: drop-shadow(0 0 10px rgba(77, 107, 214, 0.55));
   transform: scale(1.08);
 }
 
@@ -268,7 +268,7 @@ html, body {
   border-color: var(--accent2);
   transform: scale(1.25);
   z-index: 1;
-  box-shadow: 0 0 0 4px rgba(126, 224, 208, 0.45), 0 4px 14px rgba(126, 224, 208, 0.5);
+  box-shadow: 0 0 0 4px rgba(111, 208, 240, 0.45), 0 4px 14px rgba(111, 208, 240, 0.5);
 }
 
 .style-swatch.selected:hover {
@@ -318,7 +318,7 @@ html, body {
 
 #submitBtn:hover, #signSubmitBtn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(185, 166, 255, 0.25);
+  box-shadow: 0 6px 20px rgba(124, 158, 230, 0.25);
 }
 
 #submitBtn:active, #signSubmitBtn:active {
@@ -371,7 +371,7 @@ html, body {
 }
 
 .note-card.status-manifested {
-  box-shadow: 0 8px 22px rgba(242, 204, 125, 0.5), 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 22px rgba(77, 107, 214, 0.5), 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .note-stamp {
@@ -441,6 +441,52 @@ html, body {
 
 .filter-btn.active {
   border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+.color-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.color-filter-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.color-filter-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.color-filter-btn.active {
+  opacity: 1;
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(111, 208, 240, 0.35);
+  transform: scale(1.12);
+}
+
+.color-filter-btn.all-colors {
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  color: var(--dim);
+}
+
+.color-filter-btn.all-colors.active {
   color: var(--accent2);
 }
 
@@ -605,7 +651,7 @@ html, body {
   width: 90%;
   max-height: 85vh;
   overflow-y: auto;
-  background: #0d0e1c;
+  background: #0a1230;
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 28px;
@@ -618,7 +664,7 @@ html, body {
   max-width: 60%;
   margin: 0 auto 16px;
   border-radius: 50%;
-  box-shadow: 0 8px 30px rgba(126, 224, 208, 0.35);
+  box-shadow: 0 8px 30px rgba(111, 208, 240, 0.35);
   animation: send-float 2.6s ease-in-out infinite;
 }
 
