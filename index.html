@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KENDARA | 占い・まねろぐ・オリジナルグッズ</title>
-<meta name="description" content="KENDARAは、占いサービス・まねろぐ・BOOTHでのオリジナルグッズ販売を通じて、あなたの毎日に静かな光を灯すブランドです。">
+<title>KENDARA | 占い・まねろぐ・宇宙ノート</title>
+<meta name="description" content="KENDARAは、占いサービス・まねろぐ・宇宙ノートを通じて、あなたの毎日に静かな光を灯すブランドです。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,8 +199,11 @@
     width:64px;height:64px;margin:0 auto 26px;
     display:flex;align-items:center;justify-content:center;
     border-radius:50%;background:linear-gradient(160deg,var(--navy),var(--navy-soft));
+    overflow:hidden;
   }
   .service-icon svg{width:30px;height:30px;stroke:var(--gold-light);}
+  .service-icon img{width:100%;height:100%;object-fit:cover;}
+  .service-icon.custom{background:none;}
   .service-card h3{font-size:19px;margin-bottom:14px;}
   .service-card p{color:var(--muted);font-size:14px;margin-bottom:24px;min-height:66px;}
   .service-tag{
@@ -374,7 +377,7 @@
     </svg>
     <p class="hero-tagline"><span class="brand-word">KENDARA</span> ― 創造と夜明け ―</p>
     <h1>夜明けの光で、<br>あなたの<span class="accent">物語</span>を照らす。</h1>
-    <p class="lead">KENDARAは、占いによる気づき、まねろぐによる暮らしの整え、そしてオリジナルグッズを通じて、日々に小さな光を届けるブランドです。</p>
+    <p class="lead">KENDARAは、占いによる気づき、まねろぐによる暮らしの整え、そして宇宙ノートを通じて、日々に小さな光を届けるブランドです。</p>
     <div class="hero-actions">
       <a href="#services" class="btn btn-primary">サービスを見る</a>
       <a href="#contact" class="btn btn-outline">お問い合わせ</a>
@@ -417,44 +420,30 @@
   <div class="wrap">
     <span class="eyebrow en">Services</span>
     <h2 class="section-title">KENDARAの3つのサービス</h2>
-    <p class="section-lead">占い・まねろぐ・グッズ販売、それぞれの角度からあなたの毎日に寄り添います。</p>
+    <p class="section-lead">占い・まねろぐ・宇宙ノート、それぞれの角度からあなたの毎日に寄り添います。</p>
     <div class="service-grid">
 
       <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4.2"/>
-            <line x1="12" y1="2.5" x2="12" y2="5"/>
-            <line x1="12" y1="19" x2="12" y2="21.5"/>
-            <line x1="2.5" y1="12" x2="5" y2="12"/>
-            <line x1="19" y1="12" x2="21.5" y2="12"/>
-            <line x1="5" y1="5" x2="6.7" y2="6.7"/>
-            <line x1="17.3" y1="17.3" x2="19" y2="19"/>
-            <line x1="19" y1="5" x2="17.3" y2="6.7"/>
-            <line x1="6.7" y1="17.3" x2="5" y2="19"/>
-          </svg>
+        <div class="service-icon custom">
+          <img src="assets/service-icons/tarot.png" alt="タロット占い">
         </div>
         <span class="service-tag">Fortune</span>
-        <h3>占いサービス</h3>
-        <p>タロットや星読みを通じて、いま抱えている迷いにそっと光を当てます。恋愛・仕事・人生の岐路など、あなたの状況に合わせたセッションを。</p>
+        <h3>タロット占い</h3>
+        <p>タロットを通じて、今日のあなたの悩みを占います。メッセージを心に留めて、素晴らしい1日を。</p>
         <a href="tarot/index.html" class="service-link">今日の一枚を占う →</a>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="4" width="17" height="16" rx="1.5"/>
-            <line x1="3.5" y1="9" x2="20.5" y2="9"/>
-            <line x1="7.5" y1="13" x2="13" y2="13"/>
-            <line x1="7.5" y1="16.5" x2="11" y2="16.5"/>
-          </svg>
+        <div class="service-icon custom">
+          <img src="assets/service-icons/manelog.png" alt="まねろぐ">
         </div>
         <span class="service-tag">Money Log</span>
         <h3>まねろぐ</h3>
-        <p>日々の気分の波と、お金の流れを記録・可視化。カテゴリを設定することで、自分に合った家計管理をサポートします。</p>
+        <p>気分の波と、お金の流れを記録、グラフで可視化します。カテゴリは自由に設定でき、あなただけの家計管理をサポートします。</p>
         <a href="manelog/index.html" class="service-link">まねろぐを開く →</a>
       </div>
 
+      <!-- BOOTHグッズ販売: 一時的に非表示(まだ使うため保持)
       <div class="service-card reveal">
         <div class="service-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -465,6 +454,17 @@
         <h3>BOOTHグッズ販売</h3>
         <p>KENDARAの世界観をまとったオリジナルグッズをBOOTHにて展開。日常にそっと寄り添うアイテムたちをお届けします。</p>
         <a href="#contact" class="service-link">BOOTHをチェック →</a>
+      </div>
+      -->
+
+      <div class="service-card reveal">
+        <div class="service-icon custom">
+          <img src="assets/service-icons/cosmosnote.png" alt="宇宙ノート">
+        </div>
+        <span class="service-tag">Cosmos Note</span>
+        <h3>宇宙ノート</h3>
+        <p>願いを「もう叶った」形で書き留め、星として宇宙へ送るノート。月の満ち欠けに合わせた儀式や、前兆の記録もサポートします。</p>
+        <a href="cosmosnote/index.html" class="service-link">宇宙ノートを開く →</a>
       </div>
 
     </div>

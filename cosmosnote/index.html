@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>宇宙ノート — 無意識という宇宙に願いを送る - KENDARA</title>
+<link rel="icon" type="image/png" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <a href="../index.html" class="back-link">← KENDARA トップへ戻る</a>
+
+  <div class="app">
+    <header class="hero">
+      <img src="assets/banner.png" alt="宇宙ノート" class="banner-img" id="bannerImg" />
+      <h1 id="fallbackTitle" class="hidden">宇宙ノート</h1>
+      <p class="tagline">願いは、無意識という宇宙へ。そして星になって還ってくる。</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="write">願いを書く</button>
+      <button class="tab-btn" data-tab="sky">星々</button>
+      <button class="tab-btn" data-tab="moon">月の儀式</button>
+      <button class="tab-btn" data-tab="signs">前兆ログ</button>
+    </nav>
+
+    <section id="tab-write" class="tab-panel active">
+      <div class="write-card">
+        <p class="write-guide">すでに叶ったこととして、書いてください。<br />「〜になりますように」ではなく「〜になりました」「〜している」と。</p>
+        <input id="titleInput" type="text" placeholder="願いのタイトル（例：理想の仕事に就く）" />
+        <textarea id="entryInput" placeholder="例）私は理想の仕事に就き、毎朝わくわくしながら出勤している。収入も増え、心にゆとりがある……"></textarea>
+        <p class="style-label">付箋のデザインを選ぶ</p>
+        <div id="styleSwatches" class="style-swatches"></div>
+        <button id="submitBtn">宇宙へ送る</button>
+      </div>
+    </section>
+
+    <section id="tab-sky" class="tab-panel">
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="sending">送信中</button>
+        <button class="filter-btn" data-filter="manifested">叶った</button>
+      </div>
+      <p class="board-hint">付箋をドラッグして自由に並べ替えられます。クリックで詳細</p>
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+      </div>
+      <p id="emptyMsg" class="empty-msg">まだ願いはありません。最初の願いを宇宙へ送りましょう。</p>
+    </section>
+
+    <section id="tab-moon" class="tab-panel">
+      <div class="moon-card">
+        <canvas id="moonCanvas" width="140" height="140"></canvas>
+        <div class="moon-info">
+          <div id="moonPhaseName" class="moon-phase-name"></div>
+          <div id="moonGuide" class="moon-guide"></div>
+        </div>
+      </div>
+      <div id="moonAction" class="moon-action"></div>
+    </section>
+
+    <section id="tab-signs" class="tab-panel">
+      <div class="write-card">
+        <textarea id="signInput" placeholder="気づいた偶然・前兆・虫の知らせを書いてください（例：欲しかった本のタイトルを3日連続で見かけた）"></textarea>
+        <select id="signWishSelect"><option value="">関連する願い（任意）</option></select>
+        <button id="signSubmitBtn">前兆を記録する</button>
+      </div>
+      <div id="signList" class="entry-list"></div>
+      <p id="signEmptyMsg" class="empty-msg">まだ記録された前兆はありません。</p>
+    </section>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <img id="modalSendImg" class="modal-send-img hidden" src="assets/send-bottle.png" alt="願いを宇宙へ送りました" />
+      <img id="modalStamp" class="modal-stamp hidden" src="assets/hanko-manifested.png" alt="叶った" />
+      <div id="modalStatus" class="modal-status"></div>
+      <div id="modalTitle" class="modal-title"></div>
+      <div id="modalDate" class="modal-date"></div>
+      <div id="modalText" class="modal-text"></div>
+      <div id="modalSigns" class="modal-signs"></div>
+      <div class="modal-actions">
+        <button id="modalToggleStatus"></button>
+        <button id="modalDelete">この願いを消す</button>
+      </div>
+      <button id="modalClose">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
