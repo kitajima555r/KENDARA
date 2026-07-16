@@ -248,7 +248,6 @@ const NOTE_STYLES = [
   { id: "blue", label: "青い星空" },
   { id: "green", label: "翠の銀河" },
   { id: "purple", label: "紫の夜霧" },
-  { id: "navygold", label: "紺と金の夜" },
 ];
 const DEFAULT_NOTE_STYLE = NOTE_STYLES[0].id;
 let selectedNoteStyle = DEFAULT_NOTE_STYLE;
