@@ -6,7 +6,12 @@
 <title>宇宙のーと — 無意識という宇宙に願いを送る - KENDARA</title>
 <link rel="icon" type="image/png" href="assets/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="style.css?v=20260716c" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#060c22" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="宇宙のーと" />
+<link rel="stylesheet" href="style.css?v=20260716e" />
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -18,6 +23,7 @@
       <img src="assets/banner.png" alt="宇宙のーと" class="banner-img" id="bannerImg" />
       <h1 id="fallbackTitle" class="hidden">宇宙のーと</h1>
       <p class="tagline">願いは、無意識という宇宙へ。そして星になって還ってくる。</p>
+      <button id="installBtn" class="install-btn hidden">ホーム画面に追加</button>
     </header>
 
     <nav class="tabs">
@@ -91,6 +97,14 @@
     </div>
   </div>
 
-  <script src="app.js?v=20260716c"></script>
+  <div id="installModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">ホーム画面に追加する</div>
+      <p id="installSteps" class="install-steps"></p>
+      <button id="installModalClose">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=20260716e"></script>
 </body>
 </html>

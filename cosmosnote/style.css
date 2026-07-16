@@ -28,22 +28,6 @@ html, body {
   z-index: 0;
 }
 
-.back-link {
-  position: relative;
-  z-index: 2;
-  display: inline-block;
-  margin: 20px 0 0 20px;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  color: var(--dim);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.back-link:hover {
-  color: var(--gold);
-}
-
 .app {
   position: relative;
   z-index: 1;
@@ -87,6 +71,35 @@ html, body {
   letter-spacing: 0.03em;
   margin: 0;
   line-height: 1.6;
+}
+
+.install-btn {
+  display: block;
+  margin: 14px auto 0;
+  background: #8b5cf6;
+  border: none;
+  color: #fff;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.install-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5);
+}
+
+.install-steps {
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  margin: 12px 0 20px;
 }
 
 .tabs {

@@ -733,5 +733,52 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.classList.add("hidden");
 });
 
+// ---------- ホーム画面に追加 ----------
+const installBtn = document.getElementById("installBtn");
+const installModal = document.getElementById("installModal");
+const installSteps = document.getElementById("installSteps");
+const installModalClose = document.getElementById("installModalClose");
+
+const isStandalone =
+  window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+let deferredInstallPrompt = null;
+
+if (!isStandalone) {
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.classList.remove("hidden");
+  });
+
+  if (isIos) {
+    installBtn.classList.remove("hidden");
+  }
+}
+
+installBtn.addEventListener("click", async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add("hidden");
+    return;
+  }
+  if (isIos) {
+    installSteps.textContent =
+      "1. 画面下（または上）の「共有」ボタン 􀈂 をタップ\n2. 「ホーム画面に追加」を選ぶ\n3. 右上の「追加」をタップ";
+  } else {
+    installSteps.textContent =
+      "お使いのブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。";
+  }
+  installModal.classList.remove("hidden");
+});
+
+installModalClose.addEventListener("click", () => installModal.classList.add("hidden"));
+installModal.addEventListener("click", (e) => {
+  if (e.target === installModal) installModal.classList.add("hidden");
+});
+
 // ---------- 初期化 ----------
 populateSignWishSelect();
