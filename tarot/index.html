@@ -26,9 +26,18 @@
 
     <section id="start-section" class="start-section">
       <div class="start-visual" aria-hidden="true"></div>
-      <p class="lead">心を落ち着かせて、占いたいことを<br>考えてからカードを混ぜましょう</p>
-      <button type="button" id="btn-shuffle" class="btn-draw">
-        <span class="btn-text">カードを混ぜて引く</span>
+      <p class="lead">心を落ち着かせて、<br>占いたいことを選んでください</p>
+      <div class="theme-options" id="theme-options" role="radiogroup" aria-label="占うテーマ">
+        <button type="button" class="theme-option" data-theme="人生" role="radio" aria-checked="false">人生の行方を占う</button>
+        <button type="button" class="theme-option" data-theme="恋愛" role="radio" aria-checked="false">恋愛の行方を占う</button>
+        <button type="button" class="theme-option" data-theme="仕事" role="radio" aria-checked="false">仕事の行方を占う</button>
+        <button type="button" class="theme-option" data-theme="その他" role="radio" aria-checked="false">その他</button>
+      </div>
+      <div class="theme-other-wrap hidden" id="theme-other-wrap">
+        <input type="text" id="theme-other-input" class="theme-other-input" placeholder="占いたいことを入力（例：健康、引越し）" maxlength="30">
+      </div>
+      <button type="button" id="btn-shuffle" class="btn-draw" disabled>
+        <span class="btn-text" id="btn-shuffle-text">占うテーマを選んでください</span>
       </button>
     </section>
 
@@ -54,7 +63,7 @@
           <span class="card-name" id="card-name"></span>
           <span class="card-keyword" id="card-keyword"></span>
         </div>
-        <h2 class="result-title">今日の運勢</h2>
+        <h2 class="result-title" id="result-title">今日の運勢</h2>
         <p class="result-message" id="result-message"></p>
         <p class="result-advice" id="result-advice"></p>
         <div class="share-block">

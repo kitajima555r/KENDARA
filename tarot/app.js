@@ -24,6 +24,13 @@
     { num: 21, name: '世界', keyword: '完成・達成', fortunes: ['一つのサイクルが完成する日。達成感を味わって。', '全体がうまく回り始める。感謝を伝えるとさらに吉。', '次のステージへの扉が開く。自信を持って。'] },
   ];
 
+  const THEMES = {
+    '人生': { label: '人生の行方', title: '人生の運勢', advice: ['焦らず一歩ずつ進んで。', '自分の選んだ道を信じて。', '流れに逆らわず進んでみて。', '小さな変化を大切に。'] },
+    '恋愛': { label: '恋愛の行方', title: '恋愛の運勢', advice: ['素直な気持ちを大切に。', '相手の立場で考えてみて。', '自然体のあなたで向き合って。', '焦らず縁を育てて。'] },
+    '仕事': { label: '仕事の行方', title: '仕事の運勢', advice: ['一つずつ着実に進めて。', '周りとの協力を大切に。', '準備を怠らずに進んで。', '自信を持って取り組んで。'] },
+    'その他': { label: '', title: '占いの結果', advice: ['心を静めて過ごして。', '今日は自分を大切に。', '素直な気持ちが吉。', '無理はしないで。'] },
+  };
+
   function shuffleDeck(seed) {
     const arr = MAJOR_ARCANA.map((c, i) => ({ ...c, index: i }));
     for (let i = arr.length - 1; i > 0; i--) {
@@ -48,6 +55,11 @@
   const pickSection = document.getElementById('pick-section');
   const resultSection = document.getElementById('result-section');
   const btnShuffle = document.getElementById('btn-shuffle');
+  const btnShuffleText = document.getElementById('btn-shuffle-text');
+  const themeOptions = document.getElementById('theme-options');
+  const themeOtherWrap = document.getElementById('theme-other-wrap');
+  const themeOtherInput = document.getElementById('theme-other-input');
+  const resultTitle = document.getElementById('result-title');
   const cardsRow = document.getElementById('cards-row');
   const cardName = document.getElementById('card-name');
   const cardKeyword = document.getElementById('card-keyword');
@@ -63,6 +75,8 @@
   let lastShareText = '';
   let lastShareTextShort = '';
   let shuffledDeck = [];
+  let selectedTheme = null;
+  let otherText = '';
   const PICK_COUNT = 3;
 
   function show(section) {
@@ -71,6 +85,75 @@
     });
     section.classList.remove('hidden');
   }
+
+  function themeLabel() {
+    if (!selectedTheme) return '';
+    if (selectedTheme === 'その他') return otherText.trim();
+    return THEMES[selectedTheme].label;
+  }
+
+  function themeTitle() {
+    if (selectedTheme === 'その他') {
+      var t = otherText.trim();
+      return t ? '「' + t + '」の運勢' : THEMES['その他'].title;
+    }
+    return selectedTheme ? THEMES[selectedTheme].title : '今日の運勢';
+  }
+
+  function isReady() {
+    if (!selectedTheme) return false;
+    if (selectedTheme === 'その他') return otherText.trim().length > 0;
+    return true;
+  }
+
+  function updateDrawButton() {
+    var ready = isReady();
+    btnShuffle.disabled = !ready;
+    if (ready) {
+      btnShuffleText.textContent = '「' + themeLabel() + '」で占う';
+    } else if (selectedTheme === 'その他') {
+      btnShuffleText.textContent = '占いたいことを入力してください';
+    } else {
+      btnShuffleText.textContent = '占うテーマを選んでください';
+    }
+  }
+
+  function resetTheme() {
+    selectedTheme = null;
+    otherText = '';
+    themeOtherInput.value = '';
+    themeOtherWrap.classList.add('hidden');
+    themeOptions.querySelectorAll('.theme-option').forEach(function (b) {
+      b.classList.remove('selected');
+      b.setAttribute('aria-checked', 'false');
+    });
+    updateDrawButton();
+  }
+
+  themeOptions.querySelectorAll('.theme-option').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedTheme = btn.dataset.theme;
+      themeOptions.querySelectorAll('.theme-option').forEach(function (b) {
+        var sel = b === btn;
+        b.classList.toggle('selected', sel);
+        b.setAttribute('aria-checked', sel ? 'true' : 'false');
+      });
+      if (selectedTheme === 'その他') {
+        themeOtherWrap.classList.remove('hidden');
+        themeOtherInput.focus();
+      } else {
+        themeOtherWrap.classList.add('hidden');
+      }
+      updateDrawButton();
+    });
+  });
+
+  themeOtherInput.addEventListener('input', function () {
+    otherText = themeOtherInput.value;
+    updateDrawButton();
+  });
+
+  updateDrawButton();
 
   function buildCardEl(card, index) {
     const div = document.createElement('div');
@@ -81,6 +164,7 @@
   }
 
   btnShuffle.addEventListener('click', function () {
+    if (!isReady()) return;
     show(shuffleSection);
     const seed = Date.now() + Math.random() * 1e6;
     shuffledDeck = shuffleDeck(seed);
@@ -95,17 +179,20 @@
           const idx = parseInt(el.dataset.index, 10);
           const drawn = shuffledDeck[idx];
           const fortune = pickFromSeed(seed + idx * 100, drawn.fortunes);
-          const advice = ['心を静めて過ごして。', '今日は自分を大切に。', '素直な気持ちが吉。', '無理はしないで。'][idx % 4];
+          const adviceList = (THEMES[selectedTheme] || THEMES['その他']).advice;
+          const advice = adviceList[idx % adviceList.length];
+          const title = themeTitle();
 
           cardName.textContent = drawn.name;
           cardKeyword.textContent = drawn.keyword;
           drawnCardImg.src = getCardImagePath(drawn.num);
           drawnCardImg.alt = drawn.name;
+          resultTitle.textContent = title;
           resultMessage.textContent = fortune;
           resultAdvice.textContent = 'アドバイス：' + advice;
 
-          lastShareTextShort = '今日のタロットは「' + drawn.name + '」！ ' + drawn.keyword + '。' + fortune + ' 🃏';
-          lastShareText = '今日のタロット占い\n引いたカード：' + drawn.name + '（' + drawn.keyword + '）\n今日の運勢：' + fortune + '\nアドバイス：' + advice;
+          lastShareTextShort = '【' + title + '】タロットは「' + drawn.name + '」！ ' + drawn.keyword + '。' + fortune + ' 🃏';
+          lastShareText = 'タロット占い｜' + title + '\n引いたカード：' + drawn.name + '（' + drawn.keyword + '）\n' + fortune + '\nアドバイス：' + advice;
 
           drawnCardEl.classList.add('revealed');
           show(resultSection);
@@ -140,6 +227,7 @@
 
   btnAgain.addEventListener('click', function () {
     drawnCardEl.classList.remove('revealed');
+    resetTheme();
     show(startSection);
   });
 })();
